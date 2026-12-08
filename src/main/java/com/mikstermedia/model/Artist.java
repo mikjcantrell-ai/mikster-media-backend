@@ -31,18 +31,18 @@ public class Artist {
     private String country;
 
     /** Comma-separated AI tools used by this artist (e.g. "Suno v3, Udio") */
-    @Column(name = "ai_tools_used")
+    @Column(name = "ai_tools_used", length = 512)
     private String aiToolsUsed;
 
     /** Primary genre association */
     private String primaryGenre;
 
     /** External URL to an artist avatar/photo */
-    @Column(name = "image_url")
+    @Column(name = "image_url", length = 1024)
     private String imageUrl;
 
     /** Social/streaming profile link */
-    @Column(name = "profile_url")
+    @Column(name = "profile_url", length = 1024)
     private String profileUrl;
 
     /** Artist's own website (e.g. https://artist.com) */

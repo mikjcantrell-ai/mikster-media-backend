@@ -48,6 +48,7 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         ensureEmailBlastTypeColumn();
+        ensureArtistColumnLengths();
         seedAdminUser();
         seedPlatformSettings();
         seedTracks();
@@ -147,6 +148,23 @@ public class DataInitializer implements CommandLineRunner {
         } catch (Exception e) {
             log.warn("Failed to update email_blast type: {}", e.getMessage());
         }
+    }
+
+    private void ensureArtistColumnLengths() {
+        String[] statements = {
+            "ALTER TABLE artists MODIFY COLUMN image_url VARCHAR(1024)",
+            "ALTER TABLE artists MODIFY COLUMN profile_url VARCHAR(1024)",
+            "ALTER TABLE artists MODIFY COLUMN website_url VARCHAR(1024)",
+            "ALTER TABLE artists MODIFY COLUMN ai_tools_used VARCHAR(512)"
+        };
+        for (String sql : statements) {
+            try {
+                jdbcTemplate.execute(sql);
+            } catch (Exception e) {
+                log.warn("Failed to widen artists column ({}): {}", sql, e.getMessage());
+            }
+        }
+        log.info("Ensured artists URL/tools column lengths.");
     }
 
     // ─────────────────────────────────────────────────────────────────────────
